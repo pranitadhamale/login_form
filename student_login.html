@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* LEFT SIDE */
+.left {
+    width: 50%;
+    background: url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b') no-repeat center;
+    background-size: cover;
+    color: white;
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+}
+.left-content {
+    background: rgba(0,0,0,0.5); /* transparent black */
+    padding: 10px;
+    border-radius: 15px;
+}
+/* RIGHT SIDE */
+.right {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e6ffff;
+    transition: 0.3s;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 350px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: gray;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #0a3d2c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #145c42;
+}
+
+.register-link {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.register-link a {
+    color: #0a3d2c;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+#error {
+    color: red;
+    font-size: 13px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .left, .right {
+        width: 100%;
+    }
+
+    .left {
+        height: 200px;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEFT IMAGE SECTION -->
+<div class="left" id="leftSection">
+    <div class="left-content">
+        <h2>Welcome Students</h2>
+        <p>Access your dashboard, courses, and updates easily.</p>
+    </div>
+</div>
+
+<!-- RIGHT FORM SECTION -->
+<div class="right" id="rightSection">
+
+    <!-- LOGIN FORM -->
+    <div class="login-box" id="loginBox">
+        <h2>Student Login</h2>
+        <p>Enter your info to continue</p>
+
+        <form onsubmit="return validateForm(event)">
+            <input type="email" id="email" placeholder="Enter Email">
+            <input type="password" id="password" placeholder="Enter Password">
+
+            <div id="error"></div>
+
+            <button type="submit">Login</button>
+
+            <div class="register-link">
+                Don't have an account?
+                <a onclick="showRegister()">Register</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="login-box" id="registerBox" style="display:none;">
+        <h2>Register</h2>
+        <p>Create your account</p>
+
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <input type="password" placeholder="Confirm Password">
+
+        <button>Register</button>
+
+        <div class="register-link">
+            Already have an account?
+            <a onclick="showLogin()">Login</a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+// SHOW REGISTER
+function showRegister() {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("registerBox").style.display = "block";
+
+    // hide image
+    document.getElementById("leftSection").style.display = "none";
+
+    // full width form
+    document.getElementById("rightSection").style.width = "100%";
+}
+
+// SHOW LOGIN
+function showLogin() {
+    document.getElementById("registerBox").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+
+    // show image again
+    document.getElementById("leftSection").style.display = "flex";
+
+    // back to half width
+    document.getElementById("rightSection").style.width = "50%";
+}
+
+// VALIDATION
+function validateForm(event) {
+    event.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+    let error = document.getElementById("error");
+
+    if (email === "" || pass === "") {
+        error.innerText = "All fields are required!";
+        return false;
+    }
+
+    if (pass.length < 6) {
+        error.innerText = "Password must be at least 6 characters!";
+        return false;
+    }
+
+    error.innerText = "";
+    alert("Login Successful!");
+}
+
+</script>
+
+</body>
+</html>
